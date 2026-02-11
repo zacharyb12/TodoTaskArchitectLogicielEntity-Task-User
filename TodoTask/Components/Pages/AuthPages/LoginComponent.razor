@@ -1,0 +1,23 @@
+﻿
+@if(id == null)
+{
+    <EditForm Model="loginForm" OnValidSubmit="Login" FormName="LoginForm" class="p-2 m-auto w-100 text-center">
+
+        <div class="p-2 m-auto w-75">
+            <label class="form-label text-primary">Email</label>
+            <InputText class="form-control" @bind-Value="loginForm.Email"/>
+        </div>
+
+        <div class="p-2 m-auto w-75">
+            <label class="form-label text-primary">Password</label>
+            <InputText class="form-control" type="password" @bind-Value="loginForm.Password" />
+        </div>
+
+            <button class="btn btn-outline-success mt-2" type="submit">Login</button>
+            <button class="btn btn-outline-primary mt-2" @onclick="() => NavigateToRegister()" type="button">Register</button>
+
+    </EditForm>
+}else
+{
+    <button @onclick="() => Logout()" class="btn btn-outline-danger">Logout</button>
+}

@@ -1,0 +1,21 @@
+﻿@page "/todolist"
+@using TodoTask.Models
+
+<h3>TodoTaskListComponent</h3>
+
+<NavLink href="/todoadd">Add Todo</NavLink>
+
+<div class="m-3 justify-content-evenly d-flex">
+
+@foreach(TodoTaskModel taskItem in todoList )
+{
+
+    <div class="card p-3 w-25 m-auto">
+        <h4 class="text-center">@taskItem.Name</h4>
+        <p>@taskItem.Description</p>
+        <p>@(taskItem.IsCompleted ? "Complete" : "Incomplete")</p>
+        <button class="btn btn-outline-info" @onclick="() => NavigateToDetails(taskItem.Id)">Details</button>
+    </div>
+}
+
+</div>

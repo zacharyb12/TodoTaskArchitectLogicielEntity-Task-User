@@ -1,0 +1,21 @@
+﻿@page "/todoDetails/{id:int}"
+
+<h3>TodoTaskDetailsComponent</h3>
+
+
+@if(taskDetails != null)
+{
+    <div class="card m-auto w-75 p-3">
+        <h4 class="p-3 text-center">@taskDetails.Name</h4>
+        <div class="d-flex justify-content-evenly">
+            <p>@taskDetails.Description</p>
+            <button class="@(taskDetails.IsCompleted ? "btn btn-outline-primary" : "btn btn-outline-danger")" @onclick="() => UpdateTaskStatus(taskDetails.Id)">
+            @(taskDetails.IsCompleted ? "Complete" : "Incomplete")
+            </button>
+
+        </div>
+        <button @onclick="()=> NavigateToUpdate(taskDetails.Id)" class="btn btn-outline-primary w-25 m-auto">Update</button>
+    </div>
+
+}
+

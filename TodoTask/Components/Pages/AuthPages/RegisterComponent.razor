@@ -1,0 +1,24 @@
+﻿@page "/register"
+
+<h3 class="w-50 text-center m-auto">Register</h3>
+
+<EditForm Model="registerForm" OnValidSubmit="Register" FormName="RegisterForm" class="w-50 m-auto p-3 text-center">
+
+    <div class="w-75 m-auto ">
+        <label class="form-label"> Username</label>
+        <InputText class="form-control" @bind-Value="registerForm.Username"/>
+    </div>
+
+    <div class="w-75 m-auto ">
+        <label class="form-label">Email</label>
+        <InputText class="form-control" @bind-Value="registerForm.Email" />
+    </div>
+
+    <div class="w-75 m-auto ">
+        <label class="form-label">Password</label>
+        <InputText class="form-control" @bind-Value="registerForm.Password" />
+    </div>
+
+    <button class="btn btn-outline-primary" type="submit">Register</button>
+
+</EditForm>

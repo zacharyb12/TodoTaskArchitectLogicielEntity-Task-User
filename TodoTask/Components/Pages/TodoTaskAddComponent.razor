@@ -1,0 +1,19 @@
+﻿@page "/todoadd"
+
+<h3>TodoTaskAddComponent</h3>
+
+<EditForm Model="newTask" OnValidSubmit="AddTask" FormName="AddTodoTaskForm" class="card p-3 w-75 m-auto">
+
+    <div class="w-75 m-auto text-center p-3 mt-2">
+        <label class="form-label">Name</label>
+        <InputText class="form-control w-75 m-auto text-center" @bind-Value="newTask.Name" />
+    </div>
+
+    <div class="w-75 m-auto text-center p-3 mt-2">
+        <label class="form-label">Description</label>
+        <InputText class="form-control w-75 m-auto text-center" @bind-Value="newTask.Description" />
+    </div>
+
+    <button type="submit" class="btn btn-outline-secondary w-25 m-auto">Add Task</button>
+
+</EditForm>
